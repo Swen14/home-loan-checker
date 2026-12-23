@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home loan rate checker</title>
+<meta name="description" content="See what a lower home loan rate would save you, after switching costs.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Is your home loan costing too much?</h1>
+  <p>Enter your loan and a rate you could get instead. See what switching saves after its costs.</p>
+</header>
+
+<main>
+  <form id="form" aria-label="Your loan" novalidate>
+    <h2>Your loan</h2>
+    <div id="fields"></div>
+    <fieldset>
+      <legend>With the lower rate, I want to</legend>
+      <label class="choice"><input type="radio" name="mode" value="finish-sooner" checked><span>Finish sooner</span></label>
+      <label class="choice"><input type="radio" name="mode" value="lower-emi"><span>Pay less monthly</span></label>
+    </fieldset>
+    <button type="reset" class="quiet">Reset to example</button>
+  </form>
+
+  <div class="results">
+    <section aria-labelledby="headline">
+      <p id="headline" class="headline" role="status"></p>
+      <p id="detail" class="detail"></p>
+      <dl id="facts"></dl>
+    </section>
+
+    <section id="chart-section" aria-labelledby="chart-title">
+      <h2 id="chart-title">Total interest paid over time</h2>
+      <ul class="legend">
+        <li><i class="before"></i><span id="legend-before"></span></li>
+        <li><i class="after"></i><span id="legend-after"></span></li>
+      </ul>
+      <div id="chart" tabindex="0" role="group" aria-label="Interest chart. Use left and right arrow keys to read each year."></div>
+      <p id="readout" class="readout" aria-live="polite"></p>
+      <details>
+        <summary>Show as a table</summary>
+        <div class="scroll"><table>
+          <thead><tr><th scope="col">Year</th><th scope="col">Current rate</th><th scope="col">New rate</th><th scope="col">Interest saved</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table></div>
+      </details>
+    </section>
+
+    <section id="letter-section" aria-labelledby="letter-title">
+      <h2 id="letter-title">Ask your bank first</h2>
+      <p>Your bank may lower your rate without a transfer. Fill in the brackets and send this.</p>
+      <textarea id="letter" readonly rows="9" aria-labelledby="letter-title"></textarea>
+      <button type="button" id="copy">Copy message</button>
+      <span id="copied" role="status"></span>
+    </section>
+  </div>
+</main>
+
+<footer>Estimates assume fixed rates and no prepayments. The starting numbers are examples, not live bank rates. Your entries stay in this browser.</footer>
+<script src="loan.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
